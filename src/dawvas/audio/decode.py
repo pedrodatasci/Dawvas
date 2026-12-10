@@ -14,6 +14,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import uuid
 from collections.abc import Callable
 from pathlib import Path
@@ -73,13 +74,25 @@ def decode_to_cache(
         tmp = cache_file.with_name(f"{cache_file.stem}.{uuid.uuid4().hex}.tmp.npy")
         np.save(tmp, data)
         try:
-            os.replace(tmp, cache_file)
+            if not cache_file.exists():  # same content: never swap a file others may be opening
+                os.replace(tmp, cache_file)
         except OSError:
-            tmp.unlink(missing_ok=True)
             if not cache_file.exists():
                 raise
+        finally:
+            tmp.unlink(missing_ok=True)
     if progress:
         progress(1.0)
+    return _load(cache_file)
+
+
+def _load(cache_file: Path) -> np.ndarray:
+    """Windows refuses to open a file for a moment while another job's replace lands on it."""
+    for _ in range(50):
+        try:
+            return np.load(cache_file, mmap_mode="r")
+        except PermissionError:
+            time.sleep(0.02)
     return np.load(cache_file, mmap_mode="r")
 
 

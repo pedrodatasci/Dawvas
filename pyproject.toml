@@ -19,7 +19,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+dev = ["pytest>=8", "pytest-timeout>=2", "ruff>=0.6"]
 build = ["pyinstaller>=6", "pillow"]  # scripts/build.py; pillow: the macOS .icns from icon.png
 stems = ["audio-separator[cpu]>=0.30", "audioread>=3"]  # audioread: imported by audio-separator, no longer pulled in by librosa 1.0
 
@@ -32,6 +32,8 @@ packages = ["src/dawvas"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+timeout = 300  # a stuck test fails with every thread's stack instead of hanging CI
+timeout_method = "thread"
 
 [tool.ruff]
 line-length = 100

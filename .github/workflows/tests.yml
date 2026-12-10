@@ -12,6 +12,7 @@ jobs:
       matrix:
         os: [windows-latest, macos-latest, ubuntu-22.04]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30  # the suite takes ~5 min; a stuck run should not sit for hours
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
