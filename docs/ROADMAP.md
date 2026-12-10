@@ -473,9 +473,11 @@ em português; no código, "estilo X").
   `v*`: os quatro arquivos, publicados em Releases; Linux montado no Ubuntu 22.04 para rodar dele em diante)
 - [x] `LICENSE` (GPLv3, obrigatório ao distribuir por causa do `pedalboard`), versão 1.0.0, README com
   a instalação de cada sistema
-- [ ] Primeira rodada do `build.yml` no GitHub (quando o repositório existir): **macOS nunca foi testado**
-  (não há Mac aqui), o instalador do Windows e o AppImage só são gerados lá (sem Inno Setup nem
-  `appimagetool` nesta máquina). Testados aqui: o app do Windows, o app e o `.deb` do Linux
+- [x] Primeira rodada do `build.yml` no GitHub (10/12/2026, tag `v1.0.0`): os quatro arquivos saíram
+  e estão em https://github.com/pedrodatasci/Dawvas/releases/tag/v1.0.0 (`.dmg` 90 MB, instalador do
+  Windows 90 MB, AppImage 179 MB, `.deb` 151 MB). Os testes passam nos três sistemas no CI. Ainda não
+  abertos num Mac de verdade, nem o instalador do Windows e o AppImage instalados por alguém.
+  A 1ª rodada achou duas disputas de cache (dois arquivos de mesmo conteúdo decodificando juntos), corrigidas
 
 ---
 
