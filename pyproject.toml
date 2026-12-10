@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dawvas"
+version = "1.0.0"
+description = "DAW simples e leve, com visual tosco de Paint."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "GPL-3.0-or-later"
+dependencies = [
+    "PySide6>=6.7",
+    "numpy>=1.26",
+    "sounddevice>=0.4.7",
+    "pedalboard>=0.9.12",
+    "imageio-ffmpeg>=0.5",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+build = ["pyinstaller>=6", "pillow"]  # scripts/build.py; pillow: the macOS .icns from icon.png
+stems = ["audio-separator[cpu]>=0.30", "audioread>=3"]  # audioread: imported by audio-separator, no longer pulled in by librosa 1.0
+
+[project.scripts]
+dawvas = "dawvas.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dawvas"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "scripts"]
+extend-exclude = [".dawvas_cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.ruff.format]
+quote-style = "double"

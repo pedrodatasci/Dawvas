@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Dawvas
+GenericName=Estúdio de áudio
+Comment=DAW simples e leve, com visual tosco de Paint
+Exec=@EXEC@ %f
+Icon=dawvas
+Terminal=false
+Categories=AudioVideo;Audio;
+MimeType=application/x-dawvas;
+StartupWMClass=dawvas
