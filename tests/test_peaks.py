@@ -51,3 +51,17 @@ def test_peaks_are_cached(tmp_path) -> None:
     assert path.exists()
     again = load_or_build_peaks(np.zeros((1, 1), np.float32), path)  # read, not rebuilt
     np.testing.assert_array_equal(first.levels[256], again.levels[256])
+
+
+def test_identical_sources_built_at_once_share_the_file(tmp_path) -> None:
+    """Two stems with the same audio decode together (it happened in CI): none may fail."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    d, cache = data(), tmp_path / "x.peaks.npz"
+    with ThreadPoolExecutor(8) as pool:
+        results = list(pool.map(lambda _: load_or_build_peaks(d, cache), range(8)))
+    expected = build_peaks(d)
+    for peaks in results:
+        for level in LEVELS:
+            np.testing.assert_array_equal(peaks.levels[level], expected.levels[level])
+    assert [f.name for f in tmp_path.iterdir()] == ["x.peaks.npz"]  # no temporary file left

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import math
 import os
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -46,13 +47,25 @@ def build_peaks(data: np.ndarray) -> Peaks:
 
 def load_or_build_peaks(data: np.ndarray, cache_file: Path) -> Peaks:
     if cache_file.exists():
-        with np.load(cache_file) as npz:
-            return Peaks({int(k): npz[k] for k in npz.files})
+        try:
+            with np.load(cache_file) as npz:
+                return Peaks({int(k): npz[k] for k in npz.files})
+        except OSError:  # Windows, while another job's replace lands on it: build our own
+            pass
     peaks = build_peaks(data)
-    tmp = cache_file.with_name(cache_file.name + ".tmp")
-    with tmp.open("wb") as f:
-        np.savez(f, **{str(k): v for k, v in peaks.levels.items()})
-    os.replace(tmp, cache_file)
+    # two sources with the same content build the same file at once: each writes its own
+    # temporary file, and the one that loses the race keeps the winner's
+    tmp = cache_file.with_name(f"{cache_file.name}.{uuid.uuid4().hex}.tmp")
+    try:
+        with tmp.open("wb") as f:
+            np.savez(f, **{str(k): v for k, v in peaks.levels.items()})
+        if not cache_file.exists():
+            os.replace(tmp, cache_file)
+    except OSError:
+        if not cache_file.exists():
+            raise
+    finally:
+        tmp.unlink(missing_ok=True)
     return peaks
 
 
