@@ -1,0 +1,38 @@
+# The download page (site/) on GitHub Pages: https://pedrodatasci.github.io/Dawvas/
+# Its button points at the latest release's portable zip, so a new release needs no change here.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "docs/img/dawvas.png", "src/dawvas/assets/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assets from the app (one copy of each in the repository)
+        run: |
+          mkdir -p site/fonts
+          cp src/dawvas/assets/icon.png docs/img/dawvas.png site/
+          cp src/dawvas/assets/fonts/ComicNeue-*.ttf src/dawvas/assets/fonts/OFL.txt site/fonts/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4

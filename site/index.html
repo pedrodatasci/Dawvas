@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar o Dawvas para Windows</title>
+<meta name="description" content="Dawvas: grave, limpe, afine e mixe voz e violão. Baixe para Windows, sem instalar nada.">
+<link rel="icon" href="icon.png">
+<style>
+  @font-face { font-family: "Comic Neue"; src: url("fonts/ComicNeue-Regular.ttf"); }
+  @font-face { font-family: "Comic Neue"; font-weight: bold; src: url("fonts/ComicNeue-Bold.ttf"); }
+  :root { --ink: #000; --paper: #fff; --red: #e00000; --yellow: #ffff00; --blue: #0030d0;
+          --green: #1fa030; --silver: #c8c8c8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+         font: 19px/1.5 "Comic Neue", "Comic Sans MS", system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 18px 60px; }
+  a { color: var(--blue); }
+  h1, h2 { line-height: 1.15; margin: 0; }
+  /* the "Paint" look: thick black outlines, flat colors, a little crooked */
+  .box { border: 3px solid var(--ink); border-radius: 6px 14px 8px 12px / 12px 6px 14px 8px;
+         padding: 18px 20px; margin: 26px 0; background: var(--paper); }
+  .tilt-l { transform: rotate(-0.6deg); } .tilt-r { transform: rotate(0.5deg); }
+
+  header { display: flex; align-items: center; gap: 18px; margin-top: 10px; }
+  header img { width: 84px; height: 84px; }
+  header h1 { font-size: 54px; }
+  header p { margin: 2px 0 0; font-size: 21px; }
+
+  .download { background: var(--yellow); text-align: center; padding: 26px 20px 20px; }
+  .download h2 { font-size: 26px; margin-bottom: 14px; }
+  .button { display: inline-block; background: var(--red); color: #fff; text-decoration: none;
+            font-size: 30px; font-weight: bold; padding: 16px 34px; border: 3px solid var(--ink);
+            border-radius: 10px 22px 12px 20px / 20px 10px 22px 12px; box-shadow: 5px 5px 0 var(--ink); }
+  .button:hover { transform: translate(2px, 2px); box-shadow: 3px 3px 0 var(--ink); }
+  .button:active { transform: translate(5px, 5px); box-shadow: none; }
+  .fine { font-size: 16px; margin: 14px 0 0; }
+
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+  ol.steps > li { counter-increment: step; position: relative; padding: 4px 0 18px 74px; min-height: 64px; }
+  ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 54px;
+            height: 54px; border: 3px solid var(--ink); border-radius: 50% 46% 52% 48%;
+            background: var(--blue); color: #fff; font-size: 30px; font-weight: bold;
+            display: flex; align-items: center; justify-content: center; }
+  ol.steps > li:nth-child(2)::before { background: var(--green); }
+  ol.steps > li:nth-child(3)::before { background: var(--red); }
+  ol.steps > li:nth-child(4)::before { background: var(--ink); }
+  ol.steps strong.t { display: block; font-size: 23px; }
+  kbd { font: inherit; font-weight: bold; border: 2px solid var(--ink); border-radius: 5px;
+        padding: 0 7px; background: var(--silver); white-space: nowrap; }
+
+  /* a hand-drawn sketch of the warning, not a copy of it */
+  .sketch { border: 3px dashed var(--ink); background: #1b5fae; color: #fff; padding: 14px 18px;
+            margin: 10px 0 4px; max-width: 470px; transform: rotate(-0.8deg); font-size: 17px; }
+  .sketch b { font-size: 20px; }
+  .sketch .hl { background: var(--yellow); color: var(--ink); padding: 0 5px; border: 2px solid var(--ink); }
+  .sketch .btns { margin-top: 10px; text-align: right; }
+  .sketch .btn { display: inline-block; border: 2px solid #fff; padding: 2px 12px; margin-left: 8px; }
+
+  .shot img { width: 100%; height: auto; border: 3px solid var(--ink); display: block; }
+  .shot figcaption { font-size: 16px; margin-top: 6px; }
+  ul.features { columns: 2; column-gap: 34px; padding-left: 22px; margin: 10px 0 0; }
+  ul.features li { break-inside: avoid; margin-bottom: 6px; }
+  details { border-top: 2px dashed var(--ink); padding: 10px 0; }
+  details:first-of-type { border-top: 0; }
+  summary { font-weight: bold; cursor: pointer; font-size: 20px; }
+  footer { font-size: 15px; text-align: center; margin-top: 40px; }
+  @media (max-width: 620px) {
+    body { font-size: 17px; } header h1 { font-size: 40px; } header img { width: 64px; height: 64px; }
+    .button { font-size: 24px; padding: 14px 22px; } ul.features { columns: 1; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <img src="icon.png" alt="">
+  <div>
+    <h1>Dawvas</h1>
+    <p>Grave, limpe, afine e mixe voz e violão. Simples, leve e tosco de propósito.</p>
+  </div>
+</header>
+
+<section class="box download tilt-l">
+  <h2>Para Windows 10 e 11. Não precisa instalar nada.</h2>
+  <a class="button" id="get"
+     href="https://github.com/pedrodatasci/Dawvas/releases/latest/download/Dawvas-windows-portatil.zip">
+    ⬇ Baixar o Dawvas
+  </a>
+  <p class="fine" id="meta">Um arquivo .zip de uns 140 MB · grátis · código aberto</p>
+</section>
+
+<section class="box tilt-r">
+  <h2>Como abrir, passo a passo</h2>
+  <ol class="steps" style="margin-top:16px">
+    <li>
+      <strong class="t">Baixe</strong>
+      Clique no botão vermelho ali em cima. O arquivo <b>Dawvas-windows-portatil.zip</b> vai para a
+      pasta <b>Downloads</b> (Transferências).
+    </li>
+    <li>
+      <strong class="t">Extraia o zip (importante!)</strong>
+      Abra a pasta Downloads, clique com o <b>botão direito</b> no arquivo
+      <b>Dawvas-windows-portatil</b> e escolha <kbd>Extrair tudo...</kbd> e depois
+      <kbd>Extrair</kbd>. Uma pasta nova aparece com o mesmo nome.<br>
+      <small>Não pule esta parte: o Dawvas não funciona se você abrir ele de dentro do zip.</small>
+    </li>
+    <li>
+      <strong class="t">Abra</strong>
+      Entre na pasta que apareceu, depois na pasta <b>Dawvas</b>, e dê <b>dois cliques</b> em
+      <b>Dawvas.exe</b> (o que tem o ícone do pedalzinho laranja).
+    </li>
+    <li>
+      <strong class="t">Se o Windows reclamar</strong>
+      Na primeira vez pode aparecer uma tela azul dizendo "O Windows protegeu o computador". Ela
+      aparece com todo programa novo que não pagou por uma assinatura digital. Clique em
+      <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>:
+      <div class="sketch" role="img" aria-label="Desenho da tela de aviso: clique em Mais informações e depois em Executar assim mesmo">
+        <b>O Windows protegeu o computador</b><br>
+        ...blá blá blá...<br>
+        <span class="hl">Mais informações</span> &nbsp;← 1º clique aqui
+        <div class="btns"><span class="btn hl">Executar assim mesmo</span> <span class="btn">Não executar</span></div>
+        <div style="text-align:right">↑ 2º clique aqui</div>
+      </div>
+      <small>Desenho tosco, só para você achar os botões. Só aparece na primeira vez.</small>
+    </li>
+  </ol>
+  <p style="margin:6px 0 0"><b>Pronto!</b> Para abrir de novo depois, é só repetir o passo 3.
+    Dica: botão direito no Dawvas.exe → <kbd>Enviar para</kbd> → <kbd>Área de trabalho (criar atalho)</kbd>.</p>
+</section>
+
+<figure class="box shot tilt-l" style="padding:12px">
+  <img src="dawvas.png" alt="A janela do Dawvas: faixas de violão, voz e bateria, e os pedais de efeito embaixo">
+  <figcaption>O Dawvas por dentro: as faixas em cima, os pedais de efeito embaixo.</figcaption>
+</figure>
+
+<section class="box tilt-r">
+  <h2>O que dá para fazer</h2>
+  <ul class="features">
+    <li>Abrir gravações do celular e quase qualquer áudio ou vídeo</li>
+    <li>Cortar, mover, fazer fades e mixar várias faixas</li>
+    <li>Tirar o ruído de fundo, a respiração e o chiado</li>
+    <li>Afinar a voz, nota por nota</li>
+    <li>Criar uma bateria que segue o seu violão</li>
+    <li>Pedais: equalizador, compressor, drives, delay e reverb</li>
+    <li>Metrônomo, loop e marcadores</li>
+    <li>Exportar em WAV, FLAC ou MP3</li>
+  </ul>
+  <p style="margin:12px 0 0">Tudo explicado no <a href="https://github.com/pedrodatasci/Dawvas#readme">manual</a>.
+    Dentro do app, aperte <kbd>F1</kbd> para ver os atalhos.</p>
+</section>
+
+<section class="box">
+  <h2 style="margin-bottom:8px">Deu problema?</h2>
+  <details>
+    <summary>Dei dois cliques e apareceu um erro / não abriu nada</summary>
+    Quase sempre é porque o zip não foi extraído. Volte ao passo 2: botão direito no zip →
+    <kbd>Extrair tudo...</kbd>. O Dawvas.exe também não funciona se você copiar só ele: ele
+    precisa da pasta <b>_internal</b> que fica ao lado. Copie sempre a pasta Dawvas inteira.
+  </details>
+  <details>
+    <summary>O antivírus apagou ou bloqueou o Dawvas</summary>
+    Alguns antivírus desconfiam de qualquer programa novo e sem assinatura paga. O Dawvas é de
+    código aberto: dá para ver todo o código no
+    <a href="https://github.com/pedrodatasci/Dawvas">GitHub</a>. Se confiar, libere o arquivo no
+    antivírus e baixe de novo.
+  </details>
+  <details>
+    <summary>Abriu, mas não sai som</summary>
+    No Dawvas, vá em <kbd>Editar</kbd> → <kbd>Preferências...</kbd> e escolha a saída de áudio
+    (fone ou caixa de som) que você está usando.
+  </details>
+  <details>
+    <summary>Prefiro instalar, com atalho no menu Iniciar</summary>
+    Baixe o <b>instalador</b> (o arquivo que termina em <b>-windows-setup.exe</b>) na
+    <a href="https://github.com/pedrodatasci/Dawvas/releases/latest">página de versões</a>.
+    Não pede senha de administrador.
+  </details>
+  <details>
+    <summary>Tenho Mac ou Linux</summary>
+    Também tem! Na <a href="https://github.com/pedrodatasci/Dawvas/releases/latest">página de versões</a>:
+    o <b>.dmg</b> é para Mac (M1 ou mais novo); o <b>.deb</b> e o <b>.AppImage</b> são para Linux.
+  </details>
+  <details>
+    <summary>Como removo?</summary>
+    Apague a pasta do Dawvas. Os projetos e configurações ficam na pasta <b>.dawvas</b>, dentro da
+    sua pasta de usuário (C:\Users\&lt;você&gt;\.dawvas); apague também se quiser.
+  </details>
+</section>
+
+<footer>
+  Dawvas é software livre (licença GPLv3) ·
+  <a href="https://github.com/pedrodatasci/Dawvas">código no GitHub</a> ·
+  <a href="https://github.com/pedrodatasci/Dawvas/releases">todas as versões</a>
+</footer>
+</main>
+<script>
+  // Version and size of the latest release, when GitHub answers (the button works without it).
+  fetch("https://api.github.com/repos/pedrodatasci/Dawvas/releases/latest")
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(release => {
+      const zip = release.assets.find(a => a.name === "Dawvas-windows-portatil.zip");
+      if (!zip) return;
+      const mb = Math.round(zip.size / 1048576);
+      document.getElementById("meta").textContent =
+        `Versão ${release.tag_name.replace(/^v/, "")} · arquivo .zip de ${mb} MB · grátis · código aberto`;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
