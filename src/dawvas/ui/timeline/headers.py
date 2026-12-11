@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from PySide6.QtCore import QRect, Qt, Signal
-from PySide6.QtGui import QMouseEvent, QPainter, QPaintEvent
+from PySide6.QtCore import QPoint, QRect, Qt, Signal
+from PySide6.QtGui import QContextMenuEvent, QMouseEvent, QPainter, QPaintEvent
 from PySide6.QtWidgets import QHBoxLayout, QLabel, QPushButton, QSlider, QVBoxLayout, QWidget
 
 from dawvas.audio.snapshot import MAX_DB, MIN_DB
@@ -19,6 +19,9 @@ BUTTON_CSS = (
 )
 
 
+DRAG_START = 6  # px before a press on the header becomes a drag (moving the track)
+
+
 def _db_text(db: float) -> str:
     return "-∞ dB" if db <= MIN_DB else f"{db:+.1f} dB"
 
@@ -26,13 +29,19 @@ def _db_text(db: float) -> str:
 class TrackHeader(QWidget):
     param_changed = Signal(object, str, object)  # track, attribute, value
     clicked = Signal(object)  # track
+    menu_requested = Signal(object, QPoint)  # track, global position
+    dragged = Signal(object, int)  # track, header top while dragging (column coordinates)
+    dropped = Signal(object, int)  # track, header top where it was let go
 
     def __init__(self, track: Track, index: int, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.track = track
         self.selected = False  # its pedals are in the rack; M/S keys act on it
         self.level = Falloff()
+        self._press: tuple[float, int] | None = None  # global y and own top at the press
+        self._dragging = False
         self.setFixedSize(HEADER_W, TRACK_H)
+        self.setToolTip("Arraste para mudar a faixa de lugar; botão direito: menu da faixa")
 
         self.name = QLabel()
         self.name.setFont(hand_font(11, bold=True))
@@ -98,6 +107,29 @@ class TrackHeader(QWidget):
 
     def mousePressEvent(self, event: QMouseEvent) -> None:
         self.clicked.emit(self.track)
+        if event.button() == Qt.MouseButton.LeftButton:
+            self._press, self._dragging = (event.globalPosition().y(), self.y()), False
+
+    def mouseMoveEvent(self, event: QMouseEvent) -> None:
+        if self._press is None:
+            return
+        dy = event.globalPosition().y() - self._press[0]
+        if not self._dragging and abs(dy) >= DRAG_START:
+            self._dragging = True
+            self.raise_()
+            self.setCursor(Qt.CursorShape.ClosedHandCursor)
+        if self._dragging:
+            self.dragged.emit(self.track, round(self._press[1] + dy))
+
+    def mouseReleaseEvent(self, event: QMouseEvent) -> None:
+        if self._dragging:
+            self.unsetCursor()
+            self.dropped.emit(self.track, self.y())
+        self._press, self._dragging = None, False
+
+    def contextMenuEvent(self, event: QContextMenuEvent) -> None:
+        self.clicked.emit(self.track)
+        self.menu_requested.emit(self.track, event.globalPos())
 
     def paintEvent(self, event: QPaintEvent) -> None:
         p = QPainter(self)
@@ -110,6 +142,8 @@ class TrackHeader(QWidget):
 class HeaderColumn(QWidget):
     param_changed = Signal(object, str, object)
     track_clicked = Signal(object)
+    track_menu = Signal(object, QPoint)  # track (None: below the tracks), global position
+    track_moved = Signal(object, int)  # track, new index
 
     def __init__(self, view: TimelineView, parent: QWidget | None = None) -> None:
         super().__init__(parent)
@@ -128,12 +162,16 @@ class HeaderColumn(QWidget):
     def set_tracks(self, tracks: list[Track]) -> None:
         if [h.track for h in self.headers] != tracks:
             for header in self.headers:
+                header.hide()  # gone now, not when the event loop gets to it
                 header.deleteLater()
             self.headers = []
             for i, track in enumerate(tracks):
                 header = TrackHeader(track, i, self)
                 header.param_changed.connect(self.param_changed)
                 header.clicked.connect(self.track_clicked)
+                header.menu_requested.connect(self.track_menu)
+                header.dragged.connect(self._drag)
+                header.dropped.connect(self._drop)
                 header.selected = track is self.selected
                 header.show()
                 self.headers.append(header)
@@ -144,6 +182,20 @@ class HeaderColumn(QWidget):
     def relayout(self) -> None:
         for i, header in enumerate(self.headers):
             header.move(0, self.view.row_y(i))
+
+    def _drag(self, track: Track, top: int) -> None:
+        header = next(h for h in self.headers if h.track is track)
+        last = self.view.row_y(len(self.headers) - 1)
+        header.move(0, min(max(top, self.view.row_y(0)), last))
+
+    def _drop(self, track: Track, top: int) -> None:
+        """The row under the header's middle; the headers go back in place either way."""
+        row = min(max(self.view.row_at(top + TRACK_H // 2), 0), len(self.headers) - 1)
+        self.relayout()
+        self.track_moved.emit(track, row)
+
+    def contextMenuEvent(self, event: QContextMenuEvent) -> None:
+        self.track_menu.emit(None, event.globalPos())  # below the tracks: only "Nova faixa"
 
     def paintEvent(self, event: QPaintEvent) -> None:
         QPainter(self).fillRect(event.rect(), Paint.WHITE)

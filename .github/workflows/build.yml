@@ -47,6 +47,7 @@ jobs:
           name: dawvas-${{ runner.os }}
           path: |
             dist/*.exe
+            dist/*.zip
             dist/*.dmg
             dist/*.deb
             dist/*.AppImage

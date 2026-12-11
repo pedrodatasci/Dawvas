@@ -1,13 +1,32 @@
 """Windows installer: Inno Setup 6 compiles ``scripts/installer/dawvas.iss`` around
 ``dist/Dawvas`` (Start menu entry, optional desktop icon, ``.dawvas`` association,
-uninstaller; per-user by default, no admin)."""
+uninstaller; per-user by default, no admin). Also a portable zip: the same folder, nothing to
+install (its name has no version, so a link to the latest release's copy never changes)."""
 
 from __future__ import annotations
 
 import os
 import shutil
 import subprocess
+import zipfile
 from pathlib import Path
+
+PORTABLE = "Dawvas-windows-portatil.zip"
+README = """Dawvas {version} (versão portátil para Windows 10/11, 64 bits)
+
+COMO ABRIR
+1. Se você está vendo este arquivo dentro do zip, ainda não extraiu: feche, clique com o
+   botão direito no .zip e escolha "Extrair tudo...". O Dawvas não abre de dentro do zip.
+2. Na pasta extraída, entre na pasta "Dawvas" e dê dois cliques em "Dawvas.exe".
+3. Se aparecer "O Windows protegeu o computador", clique em "Mais informações" e depois em
+   "Executar assim mesmo" (aparece porque o Dawvas não tem uma assinatura paga).
+
+Não precisa instalar nada, nem Python. Para levar para outro computador, copie a pasta
+"Dawvas" inteira (o Dawvas.exe sozinho não funciona: ele precisa da pasta _internal ao lado).
+Para remover, apague a pasta. Seus projetos e configurações ficam em C:\\Users\\<você>\\.dawvas
+
+Mais informações: https://github.com/pedrodatasci/Dawvas
+"""
 
 
 def find_iscc() -> str | None:
@@ -45,3 +64,15 @@ def installer(root: Path, dist: Path, version: str) -> list[Path]:
         check=True,
     )
     return [dist / f"Dawvas-{version}-windows-setup.exe"]
+
+
+def portable(dist: Path, version: str) -> list[Path]:
+    """``Dawvas/`` (the app folder) and ``Dawvas/LEIA-ME.txt`` in one zip."""
+    app, out = dist / "Dawvas", dist / PORTABLE
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
+        for path in sorted(app.rglob("*")):
+            if path.is_file():
+                z.write(path, Path("Dawvas") / path.relative_to(app))
+        text = README.format(version=version).replace("\n", "\r\n")  # Notepad-friendly
+        z.writestr("Dawvas/LEIA-ME.txt", text.encode("utf-8-sig"))
+    return [out]

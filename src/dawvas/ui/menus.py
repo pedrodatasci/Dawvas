@@ -58,11 +58,17 @@ def build_menus(w: MainWindow) -> None:
     edit_menu.addAction(prefs)
 
     track_menu = bar.addMenu("Trac&k")
+    track_menu.addActions(w.tracks.all())
+    track_menu.insertSeparator(w.tracks.up)
+    track_menu.insertSeparator(w.tracks.delete)
+    track_menu.addSeparator()
     track_menu.addAction(action("Mute", lambda: w.toggle_selected("mute"), shortcuts.MUTE))
     track_menu.addAction(action("Solo", lambda: w.toggle_selected("solo"), shortcuts.SOLO))
     track_menu.addSeparator()
     track_menu.addActions([w.freezer.freeze_action, w.freezer.unfreeze_action])
     track_menu.aboutToShow.connect(w.freezer.refresh)
+    track_menu.aboutToShow.connect(w.tracks.refresh)
+    track_menu.aboutToHide.connect(w.tracks.enable_all)
 
     transport_menu = bar.addMenu("&Transporte")
     transport_menu.addAction(action("Tocar / Parar", w.engine.toggle, shortcuts.PLAY_STOP))

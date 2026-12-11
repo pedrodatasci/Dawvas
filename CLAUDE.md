@@ -53,6 +53,7 @@ src/dawvas/
     pedals.py            # comandos de pedais: adicionar, remover, reordenar, girar knob
     edit.py              # edição de clips: cortar, duplicar, apagar, trim, fades, ganho
     freeze.py            # congelar/descongelar track (guarda clips e pedais originais em Track.frozen)
+    tracks.py            # faixas: nova (vazia), duplicar (cópia de clips e pedais), apagar, mover
     clip_props.py        # renomear, cor, normalizar, inverter (o clip aponta para o trecho invertido)
     serialization.py     # .dawvas (JSON) <-> modelo
   audio/
@@ -106,6 +107,7 @@ src/dawvas/
     stems.py             # StemSplitter: menu do clip, QProcess do worker, progresso/cancelar, tracks novas
     drums.py             # DrumMaker: "Criar bateria" e o submenu Bateria (metade/dobro/deslocar o "1")
     freezer.py           # TrackFreezer: render da track (antes do fader) até a cauda sumir, em background
+    tracks.py            # TrackActions: menu Track e botão direito no cabeçalho (nova, duplicar, renomear, mover, apagar)
     cleaning.py          # CleanPool: roda os pedais offline em etapas, 1 thread, cache em cache/clean/
     tuning.py            # KeyDetector: "Detectar tom" do AFINADOR em segundo plano
     tuner_editor.py      # janela do AFINADOR (estilo ReaTune): controles, análise em background
@@ -136,6 +138,7 @@ tests/
 scripts/bench_engine.py
 scripts/build.py, dawvas_entry.py, make_icon.py   # build.py chama pack_windows/macos/linux.py
 scripts/installer/      # dawvas.iss (Inno Setup), dawvas.desktop, dawvas-mime.xml
+                        # (pack_windows.py também gera o zip portátil Dawvas-windows-portatil.zip)
 .github/workflows/      # tests.yml (3 sistemas a cada push), build.yml (instaladores numa tag v*)
 docs/ROADMAP.md
 ```
@@ -214,6 +217,11 @@ Mudança de parâmetro de efeito: a UI escreve o alvo; o áudio aplica no começ
 | `;` | Marcador no playhead |
 | `G` | Liga/desliga snap na grade |
 | `M` / `S` | Mute / Solo da track selecionada |
+| `Ctrl+T` | Nova faixa vazia (abaixo da selecionada) |
+| `Ctrl+Shift+D` | Duplicar a faixa selecionada (clips, pedais, volume, pan) |
+| `F2` | Renomear a faixa selecionada |
+| `Alt+↑` / `Alt+↓` | Mover a faixa selecionada (ou arrastar o cabeçalho) |
+| `Ctrl+Delete` | Apagar a faixa selecionada |
 | `Home` | Playhead para o início |
 | `Ctrl+roda do mouse` | Zoom horizontal |
 | `F1` | Tela de atalhos |

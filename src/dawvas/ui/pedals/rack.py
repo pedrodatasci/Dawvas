@@ -131,6 +131,7 @@ class PedalRack(QWidget):
         slots = list(track.fx) if track else []
         if [p.slot for p in self.pedals] != slots:
             for pedal in self.pedals:
+                pedal.hide()  # gone now, not when the event loop gets to it
                 pedal.deleteLater()
             self.pedals = []
             for i, slot in enumerate(slots):

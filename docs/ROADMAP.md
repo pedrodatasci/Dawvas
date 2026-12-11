@@ -481,6 +481,21 @@ em português; no código, "estilo X").
 
 ---
 
+## V1.1 — Faixas e versão portátil
+**Objetivo:** mexer nas faixas inteiras, não só nos clips; um jeito de rodar no Windows sem instalar.
+
+- [x] Nova faixa vazia (`Ctrl+T`, abaixo da selecionada; nome livre "Faixa N"), duplicar faixa
+  (`Ctrl+Shift+D`: clips apontando para os mesmos arquivos, pedais copiados com estado próprio, volume,
+  pan, mute/solo e a faixa congelada; soa idêntica à original, teste), renomear (`F2`), mover
+  (`Alt+↑/↓` ou arrastar o cabeçalho) e apagar (`Ctrl+Delete`; desfazer traz a mesma faixa de volta,
+  com pedais e tudo). Menu Track e botão direito no cabeçalho; um passo de desfazer cada.
+  `model/tracks.py`, `ui/tracks.py`; testes em `tests/test_tracks.py`
+- [x] Zip portátil do Windows (`Dawvas-windows-portatil.zip`, nome sem versão: o link para a última
+  release nunca muda) com um `LEIA-ME.txt`; testado extraindo com o Windows e abrindo num perfil vazio
+- [x] README refeito: todos os recursos, como usar cada um, capturas novas em `docs/img/`
+
+---
+
 ## Ideias leves que cabem na V1 (se sobrar tempo)
 - [ ] **Afinador** de guitarra (detecção de pitch por autocorrelação/YIN na entrada) com ponteiro tosco
 - [ ] **Gravação** de 1 entrada (mic/interface) numa track, sem monitorar pelo amp; aplica o amp depois, no playback

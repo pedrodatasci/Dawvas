@@ -114,6 +114,7 @@ class RemoveClips:
 
 
 PARAM_TEXT = {
+    "name": "Nome",
     "volume_db": "Volume",
     "pan": "Pan",
     "mute": "Mute",

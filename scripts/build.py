@@ -76,9 +76,9 @@ def build_app() -> None:
 
 def build_installer(v: str) -> list[Path]:
     if sys.platform == "win32":
-        from pack_windows import installer
+        from pack_windows import installer, portable
 
-        return installer(ROOT, DIST, v)
+        return [*installer(ROOT, DIST, v), *portable(DIST, v)]
     if sys.platform == "darwin":
         from pack_macos import dmg
 

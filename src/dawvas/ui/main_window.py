@@ -37,6 +37,7 @@ from dawvas.ui.project_files import ProjectFiles
 from dawvas.ui.sources import SourcePool
 from dawvas.ui.stems import StemSplitter
 from dawvas.ui.timeline.widget import TimelineWidget
+from dawvas.ui.tracks import TrackActions
 from dawvas.ui.transport import TransportBar, format_time
 from dawvas.ui.tuner_editor import TunerEditors
 from dawvas.ui.tuning import KeyDetector
@@ -95,6 +96,7 @@ class MainWindow(QMainWindow):
         self.clips.menu.addAction(self.stems.action)
         self.drums = DrumMaker(self)  # clip menu: drums that follow a guitar take
         self.freezer = TrackFreezer(self)  # Track menu: render a track's pedals once
+        self.tracks = TrackActions(self)  # Track menu: new, duplicate, rename, move, delete
         self.metronome = Metronome(self, engine)  # live click, never in exports
         self.clips.menu.addAction(self.drums.action)
         self.clips.menu.addMenu(self.drums.menu)
